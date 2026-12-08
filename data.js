@@ -52,13 +52,13 @@ function badge(c) {
   return isFull(c) ? '<span class="tag red">كامل</span>' : '<span class="tag green">متاح ' + freeCount(c) + ' روم</span>';
 }
 function roomTag(r) { return r.busy ? '<span class="tag red">مشغولة</span>' : '<span class="tag green">فاضية</span>'; }
-// صورة الروم: بيدوّر على صورة حقيقية room1.jpg (وكده لباقي الرومات)
-function roomImg(id) { return "room" + id + ".jpg"; }
+// صورة الروم: بيدوّر على صورة حقيقية images/room1.jpg (وكده لباقي الرومات)
+function roomImg(id) { return "images/room" + id + ".jpg"; }
 // لو الصورة الحقيقية مش موجودة بيعرض الرسمة الاحتياطية بدالها
-function fallbackImg(id) { return "room" + id + ".svg"; }
-// ===== مكونات الروم (كل مكوّن ليه صورة في الجذر) =====
+function fallbackImg(id) { return "images/room" + id + ".svg"; }
+// ===== مكونات الروم (كل مكوّن ليه صورة في images) =====
 const ITEMS = { tv: "شاشة 55 بوصة", sofa: "كنبة مريحة", ps5: "PS5", ps4: "PS4", controller: "دراعين", headset: "سماعة" };
-function itemImg(k) { return k + ".svg"; }
+function itemImg(k) { return "images/" + k + ".svg"; }
 function roomItems(r) { return ["tv", r.console.toLowerCase(), "controller", "sofa", "headset"]; } // الجهاز حسب نوع الروم
 function itemsHtml(keys) {
   return '<div class="items">' + keys.map(k => `<div class="item"><img src="${itemImg(k)}" alt="${ITEMS[k]}">${ITEMS[k]}</div>`).join("") + "</div>";
@@ -129,4 +129,3 @@ function renderLayout() {
   $("#footer").innerHTML = '<a href="about.html">عنّا</a> · <a href="contact.html">تواصل معنا</a>';
   applyTheme(getTheme());
 }
-```[cite: 12]
